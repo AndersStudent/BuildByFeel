@@ -1,10 +1,10 @@
 [
   {
     "id": "01",
-    "title": "The Listener",
-    "subtitle": "Card 01",
-    "text": "Close your eyes, breathe slowly, and let the sound tell you what to build.",
-    "audio": "audio/01.mp3"
+    "title": "INSTRUCTIONS",
+    "subtitle": "",
+    "text": "",
+    "audio": "INSTRUCTIONS/01.mp3"
   },
   {
     "id": "02",

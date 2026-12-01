@@ -1,5 +1,8 @@
 /* Card page: the whole screen is one big play/pause button, styled like the printed cards. */
-:root { color-scheme: only light; }
+:root {
+  color-scheme: only light;
+  background: #fdebd3;
+}
 
 .card-page {
   --paper: #fdebd3;
@@ -21,7 +24,6 @@
   left: 1rem;
   margin: 0;
   padding: .5rem .35rem;
-  writing-mode: vertical-rl;
   font-size: clamp(1.1rem, 3.2vw, 1.6rem);
   font-weight: 900;
   letter-spacing: .12em;

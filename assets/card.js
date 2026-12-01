@@ -71,7 +71,18 @@
     if (audio.duration) audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
   });
 
-  // Browsers usually block autoplay without a tap; fall back to the play button.
+  // Browsers usually block autoplay without a gesture, so retry on the first
+  // interaction anywhere on the page (the play button handles its own clicks).
+  const events = ["pointerdown", "touchstart", "keydown", "wheel"];
+  const removeGestureStart = () => events.forEach((t) => document.removeEventListener(t, onGesture, true));
+  function onGesture(e) {
+    removeGestureStart();
+    if (e.target.closest && e.target.closest("#play, #seek, a")) return;
+    if (audio.paused && !audio.ended && !audio.error) audio.play().catch(() => {});
+  }
+
   hint.textContent = "Tap to listen";
-  audio.play().catch(() => {});
+  audio.play().then(removeGestureStart, () => {
+    events.forEach((t) => document.addEventListener(t, onGesture, { capture: true, passive: true }));
+  });
 })();

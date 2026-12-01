@@ -1,4 +1,6 @@
 /* Card page: the whole screen is one big play/pause button, styled like the printed cards. */
+:root { color-scheme: only light; }
+
 .card-page {
   --paper: #fdebd3;
   --red: #e5000f;
@@ -12,12 +14,11 @@
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Vertical logo, top right */
 .card-page .brand {
   position: fixed;
   z-index: 2;
   top: 1rem;
-  right: 1rem;
+  left: 1rem;
   margin: 0;
   padding: .5rem .35rem;
   writing-mode: vertical-rl;
@@ -26,10 +27,8 @@
   letter-spacing: .12em;
   line-height: 1;
   color: var(--red);
-  text-decoration: none;
+  pointer-events: none;
 }
-
-.card-page .brand:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
 
 .page-play {
   position: fixed;

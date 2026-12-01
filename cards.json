@@ -1,0 +1,23 @@
+[
+  {
+    "id": "01",
+    "title": "The Listener",
+    "subtitle": "Card 01",
+    "text": "Close your eyes, breathe slowly, and let the sound tell you what to build.",
+    "audio": "audio/01.mp3"
+  },
+  {
+    "id": "02",
+    "title": "The Spark",
+    "subtitle": "Card 02",
+    "text": "Something small is about to become something big. Follow it.",
+    "audio": "audio/02.mp3"
+  },
+  {
+    "id": "03",
+    "title": "The Builder",
+    "subtitle": "Card 03",
+    "text": "Trust your hands. They already know where the next piece goes.",
+    "audio": "audio/03.mp3"
+  }
+]

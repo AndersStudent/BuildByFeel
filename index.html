@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1033">
+  <title>BuildByFeel</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="brand" href="./">BuildByFeel</a>
+  <main>
+    <section class="card">
+      <h1>Build by feel</h1>
+      <p class="lead">Pick up a card, scan its QR code, and listen. Let the sound guide what you build.</p>
+    </section>
+    <div class="grid" id="cards" aria-label="Cards"></div>
+    <footer>Scan a card's QR code to jump straight to its sound.</footer>
+  </main>
+  <script>
+    fetch("cards.json")
+      .then((r) => r.json())
+      .then((cards) => {
+        const list = document.getElementById("cards");
+        for (const c of cards) {
+          const a = document.createElement("a");
+          a.href = "card.html?id=" + encodeURIComponent(c.id);
+          a.textContent = c.title;
+          const s = document.createElement("small");
+          s.textContent = c.subtitle || "";
+          a.append(s);
+          list.append(a);
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

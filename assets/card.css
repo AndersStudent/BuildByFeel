@@ -29,24 +29,7 @@
   text-decoration: none;
 }
 
-.card-page .back {
-  position: fixed;
-  z-index: 2;
-  top: 1rem;
-  left: 1rem;
-  padding: .6rem 1rem;
-  font-size: 1.1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--ink);
-  background: var(--paper);
-  border: 3px solid var(--ink);
-  border-radius: .6rem;
-  text-decoration: none;
-}
-.card-page .brand:focus-visible,
-.card-page .back:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+.card-page .brand:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
 
 .page-play {
   position: fixed;

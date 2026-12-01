@@ -3,31 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1a1033">
+  <meta name="theme-color" content="#fdebd3">
   <title>BuildByFeel</title>
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/card.css">
 </head>
-<body>
-  <a class="brand" href="./">BuildByFeel</a>
-  <main>
-    <section class="card">
-      <p class="subtitle" id="subtitle"></p>
-      <h1 id="title">Loading…</h1>
-      <p class="lead" id="text"></p>
+<body class="card-page">
+  <a class="brand" href="./" aria-label="BuildByFeel home">BUILD BY FEEL</a>
+  <a class="back" href="./">All cards</a>
 
-      <div id="player">
-        <audio id="audio" preload="auto" playsinline></audio>
-        <button id="play" class="play" type="button" aria-label="Play">
-          <svg class="start" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-        </button>
-        <p class="hint" id="hint" aria-live="polite"></p>
-        <div class="progress" id="seek"><div id="bar"></div></div>
-        <div class="times"><span id="current">0:00</span><span id="total">0:00</span></div>
-      </div>
-    </section>
-    <footer><a href="./">All cards</a></footer>
+  <audio id="audio" preload="auto" playsinline></audio>
+
+  <div id="player">
+    <button id="play" class="page-play" type="button" aria-label="Play">
+      <span class="title" id="title">Loading…</span>
+      <span class="lead" id="text"></span>
+
+      <span class="controls">
+        <span class="icon" aria-hidden="true">
+          <svg class="start" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </span>
+        <span class="status">
+          <span class="hint" id="hint" aria-live="polite"></span>
+          <span class="progress" aria-hidden="true"><span id="bar"></span></span>
+          <span class="times" aria-hidden="true"><span id="current">0:00</span><span id="total">0:00</span></span>
+        </span>
+      </span>
+
+      <span class="label" id="subtitle"></span>
+    </button>
+  </div>
+
+  <main id="message" class="message hidden">
+    <h1 id="message-title"></h1>
+    <p id="message-text"></p>
   </main>
+
   <script src="assets/card.js"></script>
 </body>
 </html>

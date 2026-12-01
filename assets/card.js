@@ -18,8 +18,9 @@
   const card = cards.find((c) => c.id === id);
   if (!card) {
     $("player").classList.add("hidden");
-    $("title").textContent = "Card not found";
-    $("text").innerHTML = 'We couldn\'t find that card. <a href="./">See all cards</a>.';
+    $("message").classList.remove("hidden");
+    $("message-title").textContent = "Card not found";
+    $("message-text").innerHTML = 'We couldn\'t find that card. <a href="./">See all cards</a>.';
     return;
   }
 
@@ -33,6 +34,9 @@
   const hint = $("hint");
   audio.src = card.audio;
 
+  const setLabel = (action) => $("play").setAttribute("aria-label", action + " " + card.title);
+  setLabel("Play");
+
   audio.addEventListener("error", () => {
     hint.textContent = "The audio for this card isn't available yet.";
     hint.classList.add("error");
@@ -45,30 +49,25 @@
   });
   audio.addEventListener("play", () => {
     wrap.classList.add("playing");
-    $("play").setAttribute("aria-label", "Pause");
-    hint.textContent = "Listening…";
+    setLabel("Pause");
+    hint.textContent = "Playing – tap anywhere to pause";
   });
   const stopped = () => {
     wrap.classList.remove("playing");
-    $("play").setAttribute("aria-label", "Play");
+    setLabel("Play");
   };
   audio.addEventListener("pause", () => {
     stopped();
-    if (!audio.ended && !audio.error) hint.textContent = "Paused";
+    if (!audio.ended && !audio.error) hint.textContent = "Paused – tap anywhere to continue";
   });
   audio.addEventListener("ended", () => {
     stopped();
-    hint.textContent = "Tap to listen again";
+    hint.textContent = "Tap anywhere to listen again";
   });
 
   $("play").addEventListener("click", () => {
     if (audio.paused) audio.play().catch(() => {});
     else audio.pause();
-  });
-
-  $("seek").addEventListener("click", (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    if (audio.duration) audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
   });
 
   // Browsers usually block autoplay without a gesture, so retry on the first
@@ -77,11 +76,11 @@
   const removeGestureStart = () => events.forEach((t) => document.removeEventListener(t, onGesture, true));
   function onGesture(e) {
     removeGestureStart();
-    if (e.target.closest && e.target.closest("#play, #seek, a")) return;
+    if (e.target.closest && e.target.closest("#play, a")) return;
     if (audio.paused && !audio.ended && !audio.error) audio.play().catch(() => {});
   }
 
-  hint.textContent = "Tap to listen";
+  hint.textContent = "Tap anywhere to listen";
   audio.play().then(removeGestureStart, () => {
     events.forEach((t) => document.addEventListener(t, onGesture, { capture: true, passive: true }));
   });
